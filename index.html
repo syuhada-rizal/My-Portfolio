@@ -22,7 +22,7 @@
             <a href="gallery.html">Gallery</a>
             <a href="contact.html">Contact</a>
 
-            <!-- Extra: Live Clock & Search Icon -->
+            <!-- Extra: Live Clock -->
             <div class="nav-extra">
                 <div id="live-clock" class="live-clock"></div>
             </div>
@@ -32,40 +32,34 @@
     <!-- Magazine Editorial Hero Section -->
     <main>
         <section class="hero-magazine">
-            <!-- Animasi Tulisan "Portfolio" (Playfair Display Italic) dari Kiri ke Kanan -->
-            <div class="mag-title-handwriting" aria-hidden="true">
-                <svg class="script-svg" viewBox="0 0 920 260" role="presentation">
-                    <defs>
-                        <clipPath id="reveal-portfolio-ltr">
-                            <rect class="reveal-rect" x="0" y="0" width="0" height="260" />
-                        </clipPath>
-                    </defs>
-
-                    <text x="44%" y="175" text-anchor="middle" class="script-stroke">
-                        Portfolio
-                    </text>
-
-                    <text x="44%" y="175" text-anchor="middle" class="script-fill" clip-path="url(#reveal-portfolio-ltr)">
-                        Portfolio
-                    </text>
-                </svg>
+            <!-- Huruf PORTFOLIO muncul satu-persatu di posisi tengah -->
+            <div class="hero-portfolio-letters" aria-hidden="true">
+                <span class="pf-letter" style="--d: 0.45s;">P</span>
+                <span class="pf-letter" style="--d: 0.58s;">O</span>
+                <span class="pf-letter" style="--d: 0.71s;">R</span>
+                <span class="pf-letter" style="--d: 0.84s;">T</span>
+                <span class="pf-letter" style="--d: 0.97s;">F</span>
+                <span class="pf-letter" style="--d: 1.10s;">O</span>
+                <span class="pf-letter" style="--d: 1.23s;">L</span>
+                <span class="pf-letter" style="--d: 1.36s;">I</span>
+                <span class="pf-letter" style="--d: 1.49s;">O</span>
             </div>
 
-            <!-- Kontena Utama -->
+            <!-- Kontena Utama (Kedudukan kekal seperti sekarang) -->
             <div class="mag-container">
                 <div class="mag-left">
-                    <p class="mag-eyebrow">HELLO, I'M</p>
-                    <h1 class="mag-name">NURSYUHADA</h1>
-                    <p class="mag-role">INFORMATION MANAGEMENT STUDENT</p>
-                    <p class="mag-desc">
+                    <p class="mag-eyebrow hero-fade-item" style="--fd: 1.55s;">HELLO, I'M</p>
+                    <h1 class="mag-name hero-fade-item" style="--fd: 1.75s;">NURSYUHADA</h1>
+                    <p class="mag-role hero-fade-item" style="--fd: 1.95s;">INFORMATION MANAGEMENT STUDENT</p>
+                    <p class="mag-desc hero-fade-item" style="--fd: 2.15s;">
                         Organising information, maintaining accuracy, and creating digital possibilities with precision and purpose.
                     </p>
-                    <div class="hero-actions">
+                    <div class="hero-actions hero-fade-item" style="--fd: 2.35s;">
                         <a class="button-luxury" href="about.html">Discover My Profile →</a>
                     </div>
                 </div>
 
-                <div class="mag-portrait">
+                <div class="mag-portrait hero-portrait-motion">
                     <!-- Pastikan fail imej wujud di dalam folder images/ -->
                     <img src="images/profile.jpg" alt="Nursyuhada Portrait">
                 </div>
@@ -84,45 +78,45 @@
         document.addEventListener('DOMContentLoaded', function() {
             const searchToggle = document.getElementById('search-toggle');
             const searchBox = document.getElementById('search-box');
-            
-            if(searchToggle && searchBox) {
+
+            if (searchToggle && searchBox) {
                 searchToggle.addEventListener('click', function(e) {
                     e.stopPropagation();
                     searchBox.classList.toggle('active');
                 });
                 document.addEventListener('click', function(e) {
-                    if(!searchBox.contains(e.target) && e.target !== searchToggle) {
+                    if (!searchBox.contains(e.target) && e.target !== searchToggle) {
                         searchBox.classList.remove('active');
                     }
                 });
             }
 
-function updateClock() {
-    const now = new Date();
-    const options = {
-        year: 'numeric',
-        month: 'short',
-        day: 'numeric',
-        hour: '2-digit',
-        minute: '2-digit',
-        second: '2-digit',
-        hour12: true
-    };
-    const clockEl = document.getElementById('live-clock');
-    if (clockEl) {
-        // Tukar ke huruf besar AM / PM (contoh: 10:53:00 PM)
-        clockEl.innerText = now.toLocaleDateString('en-GB', options).toUpperCase();
-    }
-}
+            function updateClock() {
+                const now = new Date();
+                const options = {
+                    year: 'numeric',
+                    month: 'short',
+                    day: 'numeric',
+                    hour: '2-digit',
+                    minute: '2-digit',
+                    second: '2-digit',
+                    hour12: true
+                };
+                const clockEl = document.getElementById('live-clock');
+                if (clockEl) {
+                    clockEl.innerText = now.toLocaleDateString('en-GB', options).toUpperCase();
+                }
+            }
             setInterval(updateClock, 1000);
             updateClock();
         });
 
         function filterContent() {
-            let input = document.getElementById('search-input').value.toLowerCase();
-            let paragraphs = document.querySelectorAll('main p, main h1, main h2, main h3');
+            const searchInput = document.getElementById('search-input');
+            const input = searchInput ? searchInput.value.toLowerCase() : '';
+            const paragraphs = document.querySelectorAll('main p, main h1, main h2, main h3');
             paragraphs.forEach(p => {
-                if(input && p.innerText.toLowerCase().includes(input)) {
+                if (input && p.innerText.toLowerCase().includes(input)) {
                     p.style.color = '#E8DCC4';
                 } else {
                     p.style.color = '';
