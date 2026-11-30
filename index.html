@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home | Nursyuhada</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400;1,600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="satin-page">
+
+    <!-- Navigation Header -->
+    <header class="navbar">
+        <a class="logo" href="index.html">HOME<span>.</span></a>
+        <nav aria-label="Main navigation">
+            <a href="about.html">About</a>
+            <a href="education.html">Education</a>
+            <a href="skills.html">Skills</a>
+            <a href="experience.html">Experience</a>
+            <a href="gallery.html">Gallery</a>
+            <a href="contact.html">Contact</a>
+
+            <!-- Extra: Live Clock & Search Icon -->
+            <div class="nav-extra">
+                <div id="live-clock" class="live-clock"></div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Magazine Editorial Hero Section -->
+    <main>
+        <section class="hero-magazine">
+            <!-- Animasi Tulisan "Portfolio" (Playfair Display Italic) dari Kiri ke Kanan -->
+            <div class="mag-title-handwriting" aria-hidden="true">
+                <svg class="script-svg" viewBox="0 0 920 260" role="presentation">
+                    <defs>
+                        <clipPath id="reveal-portfolio-ltr">
+                            <rect class="reveal-rect" x="0" y="0" width="0" height="260" />
+                        </clipPath>
+                    </defs>
+
+                    <text x="44%" y="175" text-anchor="middle" class="script-stroke">
+                        Portfolio
+                    </text>
+
+                    <text x="44%" y="175" text-anchor="middle" class="script-fill" clip-path="url(#reveal-portfolio-ltr)">
+                        Portfolio
+                    </text>
+                </svg>
+            </div>
+
+            <!-- Kontena Utama -->
+            <div class="mag-container">
+                <div class="mag-left">
+                    <p class="mag-eyebrow">HELLO, I'M</p>
+                    <h1 class="mag-name">NURSYUHADA</h1>
+                    <p class="mag-role">INFORMATION MANAGEMENT STUDENT</p>
+                    <p class="mag-desc">
+                        Organising information, maintaining accuracy, and creating digital possibilities with precision and purpose.
+                    </p>
+                    <div class="hero-actions">
+                        <a class="button-luxury" href="about.html">Discover My Profile →</a>
+                    </div>
+                </div>
+
+                <div class="mag-portrait">
+                    <!-- Pastikan fail imej wujud di dalam folder images/ -->
+                    <img src="images/profile.jpg" alt="Nursyuhada Portrait">
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2026 Nursyuhada Mohd Rizal. Designed with purpose.</p>
+        <a href="index.html">Back to top ↑</a>
+    </footer>
+
+    <!-- JavaScript for Live Clock & Search Toggle -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const searchToggle = document.getElementById('search-toggle');
+            const searchBox = document.getElementById('search-box');
+            
+            if(searchToggle && searchBox) {
+                searchToggle.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    searchBox.classList.toggle('active');
+                });
+                document.addEventListener('click', function(e) {
+                    if(!searchBox.contains(e.target) && e.target !== searchToggle) {
+                        searchBox.classList.remove('active');
+                    }
+                });
+            }
+
+function updateClock() {
+    const now = new Date();
+    const options = {
+        year: 'numeric',
+        month: 'short',
+        day: 'numeric',
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit',
+        hour12: true
+    };
+    const clockEl = document.getElementById('live-clock');
+    if (clockEl) {
+        // Tukar ke huruf besar AM / PM (contoh: 10:53:00 PM)
+        clockEl.innerText = now.toLocaleDateString('en-GB', options).toUpperCase();
+    }
+}
+            setInterval(updateClock, 1000);
+            updateClock();
+        });
+
+        function filterContent() {
+            let input = document.getElementById('search-input').value.toLowerCase();
+            let paragraphs = document.querySelectorAll('main p, main h1, main h2, main h3');
+            paragraphs.forEach(p => {
+                if(input && p.innerText.toLowerCase().includes(input)) {
+                    p.style.color = '#E8DCC4';
+                } else {
+                    p.style.color = '';
+                }
+            });
+        }
+    </script>
+</body>
+</html>
